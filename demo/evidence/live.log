@@ -1,0 +1,57 @@
+OpenTenBase DDL release verification | 2026-11-29 12:03:38 CST
+
+$ psql [otb_cn] -f setup.sql
+BEGIN
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+COMMIT
+
+[01_cross_node_match]
+$ otb_ddl_guard.py --table orders --reference CN=otb_cn:ddl_guard_demo20261129b_expected --candidate DN1=otb_dn1:ddl_guard_demo20261129b_expected --candidate DN2=otb_dn2:ddl_guard_demo20261129b_expected
+Exit status: 0 (expected 0)
+same | drift_found=False
+  DN1 (labdn1): same 
+  DN2 (labdn2): same 
+
+[02_release_drift]
+$ otb_ddl_guard.py --table orders --reference CN=otb_cn:ddl_guard_demo20261129b_expected --candidate RELEASE=otb_cn:ddl_guard_demo20261129b_candidate
+Exit status: 1 (expected 1)
+drift | drift_found=True
+  RELEASE (labcn): drift 
+    columns.total_cents: changed default, type
+    constraints.orders_state_check: changed definition
+    indexes.orders_open_amount_idx: missing 
+
+[03_missing_and_offline]
+$ otb_ddl_guard.py --table orders --reference CN=otb_cn:ddl_guard_demo20261129b_expected --candidate RELEASE=otb_cn:ddl_guard_demo20261129b_candidate --candidate NO_TABLE=otb_dn1:ddl_guard_demo20261129b_absent --candidate OFFLINE=otb_down:ddl_guard_demo20261129b_candidate
+Exit status: 2 (expected 2)
+incomplete | drift_found=True
+  RELEASE (labcn): drift 
+    columns.total_cents: changed default, type
+    constraints.orders_state_check: changed definition
+    indexes.orders_open_amount_idx: missing 
+  NO_TABLE (labdn1): drift 
+    relation.table: missing 
+  OFFLINE (?): unavailable connection_failed
+
+$ psql [otb_cn] -f repair.sql
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+COMMIT
+
+[04_repair_recheck]
+$ otb_ddl_guard.py --table orders --reference CN=otb_cn:ddl_guard_demo20261129b_expected --candidate RELEASE=otb_cn:ddl_guard_demo20261129b_candidate --candidate DN1=otb_dn1:ddl_guard_demo20261129b_candidate --candidate DN2=otb_dn2:ddl_guard_demo20261129b_candidate
+Exit status: 0 (expected 0)
+same | drift_found=False
+  RELEASE (labcn): same 
+  DN1 (labdn1): same 
+  DN2 (labdn2): same 
+All four live cases passed.

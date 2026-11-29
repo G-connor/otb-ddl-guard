@@ -1,0 +1,31 @@
+{
+  "report_version": 1,
+  "status": "same",
+  "drift_found": false,
+  "table": "orders",
+  "reference": {
+    "label": "CN",
+    "schema": "ddl_guard_demo20261129b_expected",
+    "node": "labcn",
+    "database": "postgres",
+    "outcome": "baseline"
+  },
+  "candidates": [
+    {
+      "label": "DN1",
+      "schema": "ddl_guard_demo20261129b_expected",
+      "node": "labdn1",
+      "database": "postgres",
+      "outcome": "same",
+      "changes": []
+    },
+    {
+      "label": "DN2",
+      "schema": "ddl_guard_demo20261129b_expected",
+      "node": "labdn2",
+      "database": "postgres",
+      "outcome": "same",
+      "changes": []
+    }
+  ]
+}

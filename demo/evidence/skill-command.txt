@@ -1,0 +1,4 @@
+SAME | table orders | drift_found=False
+cn: labcn / ddl_guard_demo20261129b_candidate [baseline]
+dn1: labdn1 / ddl_guard_demo20261129b_candidate [same]
+dn2: labdn2 / ddl_guard_demo20261129b_candidate [same]

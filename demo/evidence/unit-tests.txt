@@ -1,0 +1,17 @@
+test_catalog_requires_open_ten_base_identity (test_guard.GuardTests) ... ok
+test_cli_invalid_arguments_have_distinct_exit_code (test_guard.GuardTests) ... ok
+test_identical_definitions_have_no_changes (test_guard.GuardTests) ... ok
+test_index_validity_change (test_guard.GuardTests) ... ok
+test_missing_candidate_table_is_confirmed_drift (test_guard.GuardTests) ... ok
+test_missing_reference_cannot_certify_candidates (test_guard.GuardTests) ... ok
+test_native_errors_are_reported_by_category_only (test_guard.GuardTests) ... ok
+test_psql_process_timeout (test_guard.GuardTests) ... ok
+test_subprocess_uses_one_service_and_literal_variables (test_guard.GuardTests) ... ok
+test_target_validates_service_and_control_characters (test_guard.GuardTests) ... ok
+test_type_and_missing_index_are_reported_separately (test_guard.GuardTests) ... ok
+test_unavailable_node_does_not_hide_confirmed_drift (test_guard.GuardTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.133s
+
+OK

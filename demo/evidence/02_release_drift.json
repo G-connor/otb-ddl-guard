@@ -1,0 +1,46 @@
+{
+  "report_version": 1,
+  "status": "drift",
+  "drift_found": true,
+  "table": "orders",
+  "reference": {
+    "label": "CN",
+    "schema": "ddl_guard_demo20261129b_expected",
+    "node": "labcn",
+    "database": "postgres",
+    "outcome": "baseline"
+  },
+  "candidates": [
+    {
+      "label": "RELEASE",
+      "schema": "ddl_guard_demo20261129b_candidate",
+      "node": "labcn",
+      "database": "postgres",
+      "outcome": "drift",
+      "changes": [
+        {
+          "area": "columns",
+          "name": "total_cents",
+          "kind": "changed",
+          "fields": [
+            "default",
+            "type"
+          ]
+        },
+        {
+          "area": "constraints",
+          "name": "orders_state_check",
+          "kind": "changed",
+          "fields": [
+            "definition"
+          ]
+        },
+        {
+          "area": "indexes",
+          "name": "orders_open_amount_idx",
+          "kind": "missing"
+        }
+      ]
+    }
+  ]
+}
